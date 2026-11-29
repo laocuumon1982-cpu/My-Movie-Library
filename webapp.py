@@ -511,10 +511,13 @@ def run_web(argv=None):
         return False
     eng = Engine(); ui = WebUI(eng); eng.ui = ui
     try:
-        win = webview.create_window(APP_TITLE, html=html, js_api=Api(eng), width=1440, height=880, min_size=(1100, 680))
+        try: win = webview.create_window(APP_TITLE, html=html, js_api=Api(eng), width=1440, height=880, min_size=(1100, 680), maximized=True)
+        except TypeError: win = webview.create_window(APP_TITLE, html=html, js_api=Api(eng), width=1440, height=880, min_size=(1100, 680))
     except Exception:
         return False
     ui.win = win; eng.quit_fn = lambda: win.destroy()
+    try: win.events.shown += lambda: win.maximize()                      # luôn mở phóng to hết màn hình
+    except Exception: pass
     try: win.events.closed += lambda: eng.cancel.set()
     except Exception: pass
     try: webview.start()

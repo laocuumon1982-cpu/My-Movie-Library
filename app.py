@@ -304,6 +304,10 @@ class App(tk.Tk):
         self.sf = max(1.0, float(self.tk.call('tk', 'scaling')) * 72 / 96)
         w = min(self.px(1400), self.winfo_screenwidth() - 60); h = min(self.px(860), self.winfo_screenheight() - 90)
         self.geometry(f'{w}x{h}+{max(0, (self.winfo_screenwidth() - w) // 2)}+{max(0, (self.winfo_screenheight() - h) // 3)}')
+        try: self.state('zoomed')                                                 # luôn mở phóng to hết màn hình (Windows)
+        except tk.TclError:
+            try: self.attributes('-zoomed', True)
+            except tk.TclError: pass
         try: self.iconbitmap(os.path.join(RES_DIR, 'icon.ico'))
         except Exception: pass
         self.settings = load_settings(); self.theme = self.settings.get('theme', 'dark'); self.C = THEMES[self.theme]
